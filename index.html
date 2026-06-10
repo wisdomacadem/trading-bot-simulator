@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Bot Simulator Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="brand">
+        <span class="logo">△</span>
+        <span>Trading Bot Simulator Pro</span>
+      </div>
+      <a href="#app" class="nav-btn">Launch Simulator</a>
+    </nav>
+
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">JavaScript • Backtesting • Risk Management</p>
+        <h1>Browser-based trading bot simulator with realistic backtesting logic.</h1>
+        <p class="hero-text">
+          Test an EMA + RSI + ATR strategy, simulate stop loss/take profit, calculate position size,
+          track equity curve, and review every trade in a professional journal.
+        </p>
+        <div class="hero-actions">
+          <a href="#app" class="primary-btn">Run Backtest</a>
+          <a href="#features" class="secondary-btn">See Features</a>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <span></span><span></span><span></span>
+        </div>
+        <pre id="terminalText">Initializing strategy...
+Loading MNQ synthetic data...
+Applying EMA, RSI, ATR...
+Risk engine ready.
+Backtester online.</pre>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="features" class="features">
+      <article>
+        <h3>Strategy Engine</h3>
+        <p>EMA crossover with RSI confirmation and ATR-based exits.</p>
+      </article>
+      <article>
+        <h3>Risk Engine</h3>
+        <p>Position sizing based on account equity, stop distance, and risk percentage.</p>
+      </article>
+      <article>
+        <h3>Trade Journal</h3>
+        <p>Every trade includes entry, exit, side, contracts, P&L, and exit reason.</p>
+      </article>
+      <article>
+        <h3>Charts</h3>
+        <p>Interactive price and equity curve charts powered by Chart.js.</p>
+      </article>
+    </section>
+
+    <section id="app" class="app-shell">
+      <div class="panel controls">
+        <h2>Backtest Settings</h2>
+
+        <label>
+          Initial Capital
+          <input id="initialCapital" type="number" value="10000" />
+        </label>
+
+        <label>
+          Risk Per Trade %
+          <input id="riskPerTrade" type="number" value="1" step="0.1" />
+        </label>
+
+        <label>
+          Fast EMA
+          <input id="fastEma" type="number" value="12" />
+        </label>
+
+        <label>
+          Slow EMA
+          <input id="slowEma" type="number" value="48" />
+        </label>
+
+        <label>
+          RSI Period
+          <input id="rsiPeriod" type="number" value="14" />
+        </label>
+
+        <label>
+          Stop ATR
+          <input id="stopAtr" type="number" value="1.8" step="0.1" />
+        </label>
+
+        <label>
+          Target ATR
+          <input id="targetAtr" type="number" value="3" step="0.1" />
+        </label>
+
+        <button id="runBtn">Run New Backtest</button>
+        <button id="downloadBtn" class="ghost">Download Trade Journal CSV</button>
+
+        <p class="small-note">
+          Uses synthetic MNQ-style market data for portfolio/demo purposes. Not financial advice.
+        </p>
+      </div>
+
+      <div class="dashboard">
+        <div class="stats-grid">
+          <div class="stat">
+            <span>Final Equity</span>
+            <strong id="finalEquity">$0</strong>
+          </div>
+          <div class="stat">
+            <span>Total Return</span>
+            <strong id="totalReturn">0%</strong>
+          </div>
+          <div class="stat">
+            <span>Win Rate</span>
+            <strong id="winRate">0%</strong>
+          </div>
+          <div class="stat">
+            <span>Total Trades</span>
+            <strong id="totalTrades">0</strong>
+          </div>
+          <div class="stat">
+            <span>Profit Factor</span>
+            <strong id="profitFactor">0</strong>
+          </div>
+          <div class="stat">
+            <span>Max Drawdown</span>
+            <strong id="maxDrawdown">0%</strong>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2>Price Chart</h2>
+            <p>Close price with simulated entries and exits</p>
+          </div>
+          <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2>Equity Curve</h2>
+            <p>Account growth after realized and unrealized P&L</p>
+          </div>
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-section">
+      <div class="section-title">
+        <h2>Trade Journal</h2>
+        <p>Recruiters can see that this project handles realistic trading data, not just a simple UI.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Side</th>
+              <th>Contracts</th>
+              <th>Entry</th>
+              <th>Exit</th>
+              <th>P&L</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="tradeTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with vanilla JavaScript, Chart.js, synthetic OHLC data, indicator calculations, and a custom backtesting engine.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
